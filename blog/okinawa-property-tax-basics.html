@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나하 소형 부동산을 검토하며 정리한 비거주자 세금 기초 — OkinawaProject</title>
+<meta name="description" content="오키나와 소형 부동산 검토 노트. 580만 엔 시뮬레이션 사례의 표면·관리비 차감·실수령 추정 수익률, 비거주자 원천징수·납세관리인·확정신고·한국 종합소득세 합산과 외국납부세액공제.">
+<meta property="og:title" content="나하 소형 부동산을 검토하며 정리한 비거주자 세금 기초">
+<meta property="og:description" content="표면 10.34%가 실수령 7~8%대로 바뀌는 이유와 비거주자 세금 체크리스트.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://xcharlespark.github.io/OkinawaProject/blog/okinawa-property-tax-basics.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2940'/%3E%3Cpath d='M8 44c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%237fd6d3' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 54c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' opacity='.5'/%3E%3Ccircle cx='44' cy='18' r='7' fill='%23e0715b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="OkinawaProject 홈">
+      <span class="brand-mark" aria-hidden="true">沖</span>
+      <span class="brand-text">
+        <span class="brand-name">OkinawaProject</span>
+        <span class="brand-sub">오키나와 실전 노트</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../property.html">부동산 계산기</a>
+      <a href="../trip.html">여행 견적기</a>
+      <a href="index.html" aria-current="page">블로그</a>
+      <a href="../contact.html" class="nav-cta">관심 등록</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container">
+<article>
+
+  <header class="article-head">
+    <div class="article-meta">
+      <span class="tag tag-muted">부동산 · 세금</span>
+      <span>2026.12.28</span>
+      <span>개인 공부 노트</span>
+    </div>
+    <h1 class="article-title">나하 소형 부동산을 검토하며 정리한 비거주자 세금 기초</h1>
+    <p class="article-lead">2026년 12월, 나하 소형 맨션 사례를 계산기로 두드려 보며 정리한 개인 공부 노트입니다. 투자·세무 자문이 아닙니다.</p>
+  </header>
+
+  <div class="disclaimer">
+    <span class="disclaimer-mark" aria-hidden="true">!</span>
+    <div>
+      <strong>개인 공부 기록이며 투자·세무 자문이 아닙니다.</strong> 세율·공제·신고 방식은 개인 상황에 따라 달라지므로, 실제 매입·신고 전에는 세리사·세무사에게 확인하세요.
+    </div>
+  </div>
+
+  <div class="prose">
+
+    <div class="summary-card">
+      <h2>한눈에 요약</h2>
+      <ul>
+        <li><strong>표면 수익률</strong> — 매입가 580만 엔, 월세 5만 엔(연 60만 엔) → 10.34%.</li>
+        <li><strong>관리비 차감 후</strong> — 월 관리비 3,000엔 제외(연 564,000엔) → 9.72%.</li>
+        <li><strong>비용 반영 실수령 추정(세전)</strong> — 수선적립금·세금·관리수수료·세리사 비용 반영 시 7% 중후반~8% 안팎.</li>
+        <li><strong>비거주자 세금</strong> — 개인(거주용) 원천징수 0%, 법인·사업용 20.42% 후 확정신고 정산. 납세관리인 선임, 매년 2월 16일~3월 15일 확정신고, 한국 5월 종합소득세 합산 + 외국납부세액공제.</li>
+      </ul>
+    </div>
+
+    <h2 id="yield">1. 580만 엔 사례 — 수익률이 세 번 바뀐다</h2>
+    <p>
+      580만 엔짜리 나하 소형 맨션에서 월세 5만 엔을 받는 경우를 예시로 잡아 봤습니다.
+      월세만 보면 연 10%를 넘지만, 비용을 하나씩 빼면 숫자가 달라집니다.
+    </p>
+
+    <div class="card table-scroll" style="margin: 6px 0 18px;">
+      <table class="data-table">
+        <thead>
+          <tr><th>구분</th><th>계산</th><th style="text-align:right;">수익률</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>표면 수익률</td><td>연 60만 엔 ÷ 580만 엔</td><td class="num">10.34%</td></tr>
+          <tr><td>관리비 차감 후</td><td>(60만 − 3.6만) 엔 ÷ 580만 엔 · 연 564,000엔</td><td class="num">9.72%</td></tr>
+          <tr><td>비용 반영 실수령 추정</td><td>수선적립금·고정자산세·도시계획세(연 1~3만 엔)·임대관리 수수료(월세 3~5%)·세리사 비용(연 5~10만 엔대) 반영</td><td class="num">7% 중후반<br>~ 8% 안팎</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-teal">
+      <strong>표기 원칙:</strong> 특정 매물의 실제 주소와 조건은 확인되지 않아, 글에서도 주소를 단정하지 않고
+      "나하시 소형 맨션 시뮬레이션 사례"로만 표기합니다. 실수령 수익률은 세전 추정치이며, 공실·수선·세금 변동에 따라 달라질 수 있습니다.
+    </div>
+
+    <p style="margin-top:18px;">
+      같은 숫자를 직접 바꿔 보려면 <a href="../property.html">일본 소형 부동산 실수익률 계산기</a>에 넣어 보면 됩니다.
+    </p>
+
+    <h2 id="tax">2. 비거주자 세금 핵심 3가지</h2>
+
+    <div class="acc-list" style="margin: 12px 0 18px;">
+      <details class="acc" open>
+        <summary>
+          <span><span class="acc-title">① 세입자에 따른 원천징수</span><span class="acc-key">개인·거주용 0% · 법인·사업용 20.42%</span></span>
+        </summary>
+        <div class="acc-body">
+          세입자가 개인(본인·가족 거주용)이면 원천징수는 없습니다(0%). 법인이나 사업용 임차인이면 20.42%를 원천징수하고,
+          확정신고로 정산합니다.
+        </div>
+      </details>
+      <details class="acc">
+        <summary>
+          <span><span class="acc-title">② 납세관리인(納税管理人) 선임</span><span class="acc-key">일본에 주소가 없으면 필요</span></span>
+        </summary>
+        <div class="acc-body">
+          일본에 주소가 없으므로 납세관리인을 선임해야 합니다. 현지 세리사가 함께 맡는 경우가 많습니다.
+        </div>
+      </details>
+      <details class="acc">
+        <summary>
+          <span><span class="acc-title">③ 확정신고와 한국 종합소득세</span><span class="acc-key">2월 16일~3월 15일 확정신고 · 5월 한국 합산</span></span>
+        </summary>
+        <div class="acc-body">
+          매년 2월 16일~3월 15일에 일본에서 <strong>임대수입 − 필요경비</strong>로 확정신고를 합니다.
+          한국에서는 5월 종합소득세에 합산해 신고하고, 일본에서 낸 세금은 <strong>외국납부세액공제</strong>로 반영합니다.
+        </div>
+      </details>
+      <details class="acc">
+        <summary>
+          <span><span class="acc-title">참고: '갑종·을종'은 부동산 임대소득이 아닙니다</span><span class="acc-key">과거 근로소득세 구분(갑근세 · 을근세)</span></span>
+        </summary>
+        <div class="acc-body">
+          갑종·을종 소득세는 부동산 임대소득 구분이 아니라, 과거 근로소득세를 국내 지급(갑근세)과 국외 지급(을근세)으로 나눈 구분입니다.
+          부동산 임대소득은 사업·부동산 소득으로 정리해 확인하세요.
+        </div>
+      </details>
+    </div>
+
+    <h2 id="uruma">3. 우루마 350만 엔 단독주택과 비교하며</h2>
+    <p>
+      가격만 보면 더 싼 우루마시의 350만 엔 단독주택 공개 매물도 함께 살펴봤습니다.
+      토지 116.25㎡ · 건물 34.71㎡, 1959년식 RC 단층, 건물 미등기, 주차장 없음, 재건축 시 셋백 필요,
+      용도지역은 제1종 중고층(건폐율 60% / 용적률 200%)입니다. 해중도로 약 5분, 나하공항 약 65분, 아메리칸 빌리지 약 43분 거리이고
+      공개기한은 2027-01-03이었습니다.
+    </p>
+    <p>
+      하지만 관리·주차·접도·재건축 리스크가 커서 <strong>수익형·임대용으로는 비추천</strong>이었습니다.
+      계속 눈여겨볼 거라면 주차 공간과 접도 폭을 중개사에 확인하는 것이 먼저입니다.
+      두 사례를 나란히 놓고 본 표는 <a href="../property.html#compare">매물 비교 섹션</a>에 있습니다.
+    </p>
+
+    <div class="read-next">
+      <h2>이 숫자로 이어가기</h2>
+      <a class="btn btn-teal" href="../property.html">이 숫자로 수익률 계산해 보기 →</a>
+      <div class="read-next-links">
+        <a class="btn btn-outline btn-sm" href="../property.html#tax">비거주자 세금 체크리스트</a>
+        <a class="btn btn-outline btn-sm" href="../contact.html">관심 알림 등록 안내</a>
+      </div>
+      <div class="next-posts">
+        <a href="okinawa-golf-parkgolf.html">
+          <div class="card">
+            <div class="post-meta"><span class="tag tag-teal">골프 · 파크골프</span></div>
+            <h3>미군부대 타이요 골프장, 그리고 윤탄자 파크골프장 18홀</h3>
+            <p>임장과 함께 묶기 좋은 오키나와 골프·파크골프 기록.</p>
+            <span class="feature-link">다음 글 읽기 →</span>
+          </div>
+        </a>
+        <a href="okinawa-onsen-stay.html">
+          <div class="card">
+            <div class="post-meta"><span class="tag tag-navy">온천 · 숙소</span></div>
+            <h3>알칼리수 온천, 메가 돈키호테·국제거리, 프라이빗 비치 민박집</h3>
+            <p>임장 일정 사이에 들르기 좋은 온천과 숙소 기록.</p>
+            <span class="feature-link">다음 글 읽기 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">沖</span>OkinawaProject</div>
+        <p>직접 다녀오고 숫자로 검증한 오키나와.<br>소형 부동산 · 골프 · 자유여행 정보와 개인 기록.</p>
+      </div>
+      <div>
+        <div class="footer-heading">도구</div>
+        <ul class="footer-links">
+          <li><a href="../property.html">일본 소형 부동산 실수익률 계산기</a></li>
+          <li><a href="../trip.html">오키나와 여행 견적 시뮬레이터</a></li>
+          <li><a href="index.html">개인 여행기 블로그</a></li>
+          <li><a href="../contact.html">관심 알림 등록 · 제휴 문의</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">안내</div>
+        <ul class="footer-links">
+          <li><a href="../property.html#tax">비거주자 세금 체크리스트</a></li>
+          <li><a href="../trip.html#parkgolf">파크골프 현장 메모</a></li>
+          <li><a href="okinawa-property-tax-basics.html">비거주자 세금 기초 글</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      본 사이트의 계산 결과는 참고용 시뮬레이션이며 투자·세무·의료 자문이 아닙니다. 여행업 등록 전에는 패키지 여행 상품의 판매·결제·모집을 하지 않으며, 관심 알림 등록만 받습니다. · © 2026 OkinawaProject
+    </div>
+  </div>
+</footer>
+
+<nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+  <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>홈</a>
+  <a href="../property.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l3 3 3-3M12 11v5M9 13h6"/></svg>부동산</a>
+  <a href="../trip.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>여행</a>
+  <a href="../blog/index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>후기</a>
+  <a href="../contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 10-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg>신청</a>
+</nav>
+
+</body>
+</html>

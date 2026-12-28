@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오키나와 여행 견적 시뮬레이터 — OkinawaProject</title>
+<meta name="description" content="오키나와 골프·가족 자유여행 견적 시뮬레이터. 인원·박수·1인 항공권·숙소·렌터카·유류·톨비·식비·골프 라운딩을 넣으면 총액과 1인당 예상 비용을 바로 계산합니다.">
+<meta property="og:title" content="오키나와 여행 견적 시뮬레이터 — OkinawaProject">
+<meta property="og:description" content="항공·숙소·렌터카·식비·골프까지 한 번에 계산. 2026-12-27 트립닷컴 조회 참고가와 현장 메모 포함.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://xcharlespark.github.io/OkinawaProject/trip.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2940'/%3E%3Cpath d='M8 44c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%237fd6d3' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 54c8-6 16-6 24 0s16 6 24 0' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' opacity='.5'/%3E%3Ccircle cx='44' cy='18' r='7' fill='%23e0715b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="OkinawaProject 홈">
+      <span class="brand-mark" aria-hidden="true">沖</span>
+      <span class="brand-text">
+        <span class="brand-name">OkinawaProject</span>
+        <span class="brand-sub">오키나와 실전 노트</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="property.html">부동산 계산기</a>
+      <a href="trip.html" aria-current="page">여행 견적기</a>
+      <a href="blog/index.html">블로그</a>
+      <a href="contact.html" class="nav-cta">관심 등록</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container">
+
+  <section class="section-tight">
+    <span class="eyebrow">Trip Simulator</span>
+    <h1 class="section-title" style="font-size:clamp(28px,4.2vw,42px); margin-top:8px;">오키나와 여행 견적 시뮬레이터</h1>
+    <p class="section-desc" style="max-width:70ch;">
+      골프 여행이든 가족 자유여행이든, 인원과 박수, 1인 항공권 단가, 숙소·렌터카·식비·골프 라운딩 횟수를 넣으면
+      <strong>총액과 1인당 예상 비용</strong>이 바로 나옵니다. 숙소나 차량을 쓰지 않으면 <strong>선택 안 함(0원)</strong>으로 두세요.
+    </p>
+  </section>
+
+  <section class="section-tight" id="trip-calc" aria-label="여행 견적 시뮬레이터">
+    <div class="calc-layout">
+      <div class="card calc-card">
+        <div class="calc-card-head">
+          <h2>조건 입력</h2>
+          <span class="meta">원화(KRW) 기준 · 값은 내 기기에만 저장</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="t-pax">인원 <span class="field-hint">1 ~ 8명</span></label>
+            <div class="stepper">
+              <button type="button" data-step="t-pax" data-dir="-1" aria-label="인원 줄이기">−</button>
+              <input id="t-pax" type="number" inputmode="numeric" min="1" max="8" step="1" value="4" autocomplete="off">
+              <span class="step-unit">명</span>
+              <button type="button" data-step="t-pax" data-dir="1" aria-label="인원 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="t-nights">박수 <span class="field-hint">2 ~ 7박 (일정 = 박수 + 1일)</span></label>
+            <div class="stepper">
+              <button type="button" data-step="t-nights" data-dir="-1" aria-label="박수 줄이기">−</button>
+              <input id="t-nights" type="number" inputmode="numeric" min="2" max="7" step="1" value="4" autocomplete="off">
+              <span class="step-unit">박</span>
+              <button type="button" data-step="t-nights" data-dir="1" aria-label="박수 늘리기">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="t-flight">1인 항공권 (왕복) <span class="field-hint">원</span></label>
+            <div class="input-wrap has-unit">
+              <input id="t-flight" type="number" inputmode="numeric" min="0" step="10000" value="313800" autocomplete="off">
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="t-stay">숙소 1박당 (전체 기준) <span class="field-hint">원 / 박</span></label>
+            <div class="input-wrap has-unit">
+              <input id="t-stay" type="number" inputmode="numeric" min="0" step="10000" value="100000" autocomplete="off">
+              <span class="input-unit">원</span>
+            </div>
+            <div class="chip-row" style="margin-top:2px;">
+              <button type="button" class="chip" data-set="t-stay" data-value="0">선택 안 함 (0원)</button>
+              <button type="button" class="chip" data-set="t-stay" data-value="100000">10만 원/박</button>
+              <button type="button" class="chip" data-set="t-stay" data-value="150000">15만 원/박</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="t-car">렌터카 1일당 <span class="field-hint">원 / 일 (기간 = 박수 + 1일)</span></label>
+            <div class="input-wrap has-unit">
+              <input id="t-car" type="number" inputmode="numeric" min="0" step="5000" value="85000" autocomplete="off">
+              <span class="input-unit">원</span>
+            </div>
+            <div class="chip-row" style="margin-top:2px;">
+              <button type="button" class="chip" data-set="t-car" data-value="0">선택 안 함 (0원)</button>
+              <button type="button" class="chip" data-set="t-car" data-value="85000">8.5만 원/일</button>
+              <button type="button" class="chip" data-set="t-car" data-value="110000">11만 원/일</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="t-fuel">유류 · 톨비 추정 (전체) <span class="field-hint">원</span></label>
+            <div class="input-wrap has-unit">
+              <input id="t-fuel" type="number" inputmode="numeric" min="0" step="10000" value="80000" autocomplete="off">
+              <span class="input-unit">원</span>
+            </div>
+            <label class="toggle" style="margin-top:6px;">
+              <input id="t-fuel-on" type="checkbox" checked>
+              유류·톨비 추정 포함 (차량 선택 시)
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="t-meal">식비 (1인 1일) <span class="field-hint">원</span></label>
+            <div class="input-wrap has-unit">
+              <input id="t-meal" type="number" inputmode="numeric" min="0" step="10000" value="100000" autocomplete="off">
+              <span class="input-unit">원</span>
+            </div>
+            <label class="toggle" style="margin-top:6px;">
+              <input id="t-meal-on" type="checkbox" checked>
+              식비 포함
+            </label>
+          </div>
+          <div class="field">
+            <label for="t-rounds">골프 라운딩 <span class="field-hint">0 ~ 5회</span></label>
+            <div class="stepper">
+              <button type="button" data-step="t-rounds" data-dir="-1" aria-label="라운딩 횟수 줄이기">−</button>
+              <input id="t-rounds" type="number" inputmode="numeric" min="0" max="5" step="1" value="0" autocomplete="off">
+              <span class="step-unit">회</span>
+              <button type="button" data-step="t-rounds" data-dir="1" aria-label="라운딩 횟수 늘리기">+</button>
+            </div>
+            <div class="field" style="margin-top:4px;">
+              <label for="t-round-cost" style="font-weight:600; color:var(--muted); font-size:12px;">1인 1회 라운딩 비용 <span class="field-hint">원</span></label>
+              <div class="input-wrap has-unit">
+                <input id="t-round-cost" type="number" inputmode="numeric" min="0" step="10000" value="80000" autocomplete="off">
+                <span class="input-unit">원</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="t-reset">기본값으로 초기화</button>
+        </div>
+
+        <div class="callout callout-teal">
+          <strong>기본 단가는 참고값입니다.</strong> 숙소 1박 10만 원(통째 기준), 렌터카 일 8.5만 원(8인승 시세선)·11만 원(알파드 시세선),
+          유류·톨비 8만 원(전체 1회 추정), 식비 1인 1일 10만 원, 골프 1회 8만 원(타이오 기준)으로 시작합니다. 실제 예약가에 맞게 바꿔 보세요.
+        </div>
+      </div>
+
+      <div class="calc-result-col">
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">1인당 예상 비용</div>
+          <div class="result-big"><span id="t-perperson">0원</span></div>
+          <div class="result-sub" id="t-total-sub">총액 계산 중…</div>
+
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="k">1인 항공권</div>
+              <div class="v" id="t-stat-flight">0원</div>
+            </div>
+            <div class="result-stat">
+              <div class="k">숙소 합계</div>
+              <div class="v" id="t-stat-stay">0원</div>
+            </div>
+            <div class="result-stat">
+              <div class="k">렌터카 합계</div>
+              <div class="v" id="t-stat-car">0원</div>
+            </div>
+            <div class="result-stat">
+              <div class="k">식비 합계</div>
+              <div class="v" id="t-stat-meal">0원</div>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-row"><span>항공</span><strong id="t-bd-flight">0원</strong></div>
+            <div class="breakdown-row"><span>숙소</span><strong id="t-bd-stay">0원</strong></div>
+            <div class="breakdown-row"><span>렌터카</span><strong id="t-bd-car">0원</strong></div>
+            <div class="breakdown-row"><span>유류 · 톨비</span><strong id="t-bd-fuel">0원</strong></div>
+            <div class="breakdown-row"><span>식비</span><strong id="t-bd-meal">0원</strong></div>
+            <div class="breakdown-row"><span>골프 라운딩</span><strong id="t-bd-golf">0원</strong></div>
+            <div class="breakdown-row total"><span>총액</span><strong id="t-bd-total-amt">0원</strong></div>
+            <div class="breakdown-row"><span>1인당</span><strong id="t-bd-per-amt">0원</strong></div>
+          </div>
+
+          <p class="breakdown-note" id="t-note"></p>
+        </div>
+
+        <div class="callout callout-warn">
+          실제 예약가는 날짜·항공사·수하물 조건에 따라 달라집니다. 이 계산은 <strong>참고 견적</strong>이며, 여행 상품의 판매·예약을 대행하지 않습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flights" aria-labelledby="flights-title">
+    <div class="section-head">
+      <span class="eyebrow">Checked Fares</span>
+      <h2 class="section-title" id="flights-title">4박 5일 직항 항공 참고가 <span class="tag tag-muted" style="vertical-align:middle; font-size:12px;">2026-12-27 조회 기준</span></h2>
+      <p class="section-desc">인천(ICN) → 나하(OKA) 직항 왕복 · 성인 1인 기준 · <strong>2026-12-27 08:30 트립닷컴 조회</strong> 값입니다. 실시간으로 변동됩니다.</p>
+    </div>
+    <div class="card table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>출발 ~ 귀국 (4박 5일)</th>
+            <th>항공편 / 시간</th>
+            <th>수하물</th>
+            <th style="text-align:right;">1인 참고가</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2027-02-01(월) ~ 02-05(금)</td>
+            <td>이스타 15:10 → 17:35</td>
+            <td>휴대 수하물만</td>
+            <td class="num">313,800원</td>
+          </tr>
+          <tr>
+            <td>2027-02-01(월) ~ 02-05(금)</td>
+            <td>이스타 15:10 → 17:35</td>
+            <td>위탁 15kg 포함</td>
+            <td class="num">333,600원~</td>
+          </tr>
+          <tr>
+            <td>2027-02-02(화) ~ 02-06(토)</td>
+            <td>트리니티 08:15 → 10:35</td>
+            <td>위탁 15kg 포함</td>
+            <td class="num">321,200원</td>
+          </tr>
+          <tr>
+            <td>2027-02-01(월) ~ 02-05(금)</td>
+            <td>트리니티 11:50 → 14:25</td>
+            <td>위탁 15kg 포함</td>
+            <td class="num">339,600원</td>
+          </tr>
+          <tr>
+            <td>2027-01-30(토) ~ 02-03(수)</td>
+            <td>이스타 15:10 → 17:35 · 주말 출발</td>
+            <td>위탁 15kg 포함</td>
+            <td class="num">343,700원</td>
+          </tr>
+          <tr>
+            <td>2027-02-15(월) ~ 02-19(금)</td>
+            <td>이스타 15:10 → 17:35 · 설 이후</td>
+            <td>위탁 15kg 포함</td>
+            <td class="num">373,800원</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small text-muted" style="margin-top:12px;">
+        ※ 위탁수하물 포함 여부에 따라 같은 날짜도 가격이 다릅니다. 설 연휴 전후 출발 구간은 위 표보다 높게 형성돼 있었습니다.
+        소아 운임은 별도 확인이 필요합니다. 조회 시점과 항공사 사정에 따라 수시로 바뀝니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="golf" aria-labelledby="golf-title">
+    <div class="section-head">
+      <span class="eyebrow">Golf Memo</span>
+      <h2 class="section-title" id="golf-title">골프 · 파크골프 현장 메모</h2>
+      <p class="section-desc">2026년 12월 오키나와에서 직접 확인하고 다녀온 골프 관련 메모입니다. 운영 시간·요금은 바뀔 수 있습니다.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <div class="compare-head">
+          <div>
+            <h3>TAIYO Golf Club &amp; Steakhouse</h3>
+            <p class="place">미군 운영 · 회원 예약제 골프장</p>
+          </div>
+          <span class="tag tag-navy">방문 확인</span>
+        </div>
+        <p class="small text-muted" style="margin-top:10px;">
+          미군이 운영하는 회원 예약제 골프장입니다. 한국 민간인이 회원 초청으로 입장할 수 있는지, 게이트 출입 절차는 무엇인지
+          방문 전에 꼭 확인해야 합니다. 2026년 12월 방문일에는 강풍과 비로 많은 팀이 캔슬되어 카트가 모두 주차되어 있었습니다.
+        </p>
+        <div class="table-scroll" style="margin-top:12px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>시설</th><th>운영 시간 (현장 문 안내문 기준)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cash Cage Exchange</td><td>매일 09:00–01:00</td></tr>
+              <tr><td>Taiyo Steak House</td><td>주말 브런치(토·일·공휴일) 07:00–14:00<span class="cell-sub">평일 브런치(월–금) 09:00–14:00 · 디너(수–일) 17:00–21:00</span></td></tr>
+              <tr><td>Taiyo Bar &amp; Bar Bites</td><td>수–일 14:00–21:00</td></tr>
+              <tr><td>Game Room</td><td>매일 07:00–01:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted" style="margin-top:10px;">
+          라운딩 참고 단가는 1인 1회 8,000엔(카트 포함), 클럽 렌탈 1회 3만 원 안팎으로 잡았습니다.
+          자세한 방문기는 <a href="blog/okinawa-golf-parkgolf.html#taiyo" style="color:var(--teal-700); font-weight:700;">여행기 타이요 골프장 편</a>에 있습니다.
+        </p>
+      </article>
+
+      <article class="card" id="parkgolf">
+        <div class="compare-head">
+          <div>
+            <h3>ユンタンザパークゴルフ場</h3>
+            <p class="place">오키나와 윤탄자 파크골프장 · 18홀</p>
+          </div>
+          <span class="tag tag-teal">실제 방문</span>
+        </div>
+        <div class="spec-chips" style="margin-top:10px;">
+          <span class="spec-chip">A코스 <small>9홀 · PAR 33 · 440m</small></span>
+          <span class="spec-chip">B코스 <small>9홀 · PAR 33 · 409m</small></span>
+          <span class="spec-chip">합계 <small>18홀 · PAR 66 · 849m</small></span>
+        </div>
+        <p class="small text-muted" style="margin-top:10px;">
+          현장 코스 안내도(パークゴルフ場案内図)에 적힌 거리표 그대로입니다. 붉은 기와 클럽하우스 옆 돌담에
+          'ユンタンザパークゴルフ場'이라는 글자가 박혀 있고, 야자수 사이로 A·B 코스가 이어집니다.
+        </p>
+        <div class="table-scroll" style="margin-top:12px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>클럽하우스 매점 품목</th><th style="text-align:right;">가격 (세금 포함)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>아식스 헥사곤Ⅱ 공</td><td class="num">¥2,750</td></tr>
+              <tr><td>혼마 마블Ⅲ 공</td><td class="num">¥2,800</td></tr>
+              <tr><td>혼마 루프스 공</td><td class="num">¥2,700</td></tr>
+              <tr><td>니택스 맥버드 윙-IV 클럽<span class="cell-sub">정가 ¥56,650</span></td><td class="num">¥45,000</td></tr>
+              <tr><td>혼마 PX-001 클럽<span class="cell-sub">정가 ¥49,500</span></td><td class="num">¥39,800</td></tr>
+              <tr><td>미즈노 MS-03 클럽<span class="cell-sub">정가 ¥49,500</span></td><td class="num">¥35,800</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted" style="margin-top:10px;">
+          가격은 2026년 12월 매장 진열 표기 기준(세금 포함)입니다. 자세한 사진과 후기는
+          <a href="blog/okinawa-golf-parkgolf.html#yuntanza" style="color:var(--teal-700); font-weight:700;">여행기 윤탄자 파크골프장 편</a>에 있습니다.
+        </p>
+        <div class="photo-strip" style="grid-template-columns:1fr 1fr;">
+          <figure><img src="images/yuntanza-course-palms.jpg" alt="야자수 사이로 펼쳐진 윤탄자 파크골프장 코스" loading="lazy"></figure>
+          <figure><img src="images/yuntanza-course-map.jpg" alt="윤탄자 파크골프장 코스 안내도" loading="lazy"></figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="itinerary" aria-labelledby="itinerary-title">
+    <div class="section-head">
+      <span class="eyebrow">Theme Route</span>
+      <h2 class="section-title" id="itinerary-title">이렇게 묶어 보면 — 테마 일정 3코스</h2>
+      <p class="section-desc">2026년 12월 실제 방문을 바탕으로 골프·파크골프 선택, 온천·쇼핑, 맛집을 한 동선으로 묶어 봤습니다. 각 코스는 주제별 여행기로 이어집니다.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag tag-teal">코스 1 · 골프 / 파크골프</span>
+        <h3 class="card-title" style="margin-top:8px;">타이요 골프 or 윤탄자 파크골프</h3>
+        <p class="card-desc">미군 운영·회원 예약제인 <strong>TAIYO Golf Club &amp; Steakhouse</strong>는 방문 전 예약·출입 절차 확인이 필수. 누구나 즐기기 편한 <strong>윤탄자 파크골프장</strong>은 18홀 PAR 66(849m) 코스에 클럽하우스 매점에서 공·채를 바로 살 수 있습니다.</p>
+        <a class="feature-link" href="blog/okinawa-golf-parkgolf.html">골프·파크골프 글 보기 →</a>
+      </article>
+      <article class="card">
+        <span class="tag tag-navy">코스 2 · 온천 · 쇼핑 · 맛집</span>
+        <h3 class="card-title" style="margin-top:8px;">아로마 온천 → 메가 돈키호테 → 국제거리</h3>
+        <p class="card-desc"><strong>天然温泉アロマ</strong>에서 알칼리수 온천을 하고 나오면 바로 앞 <strong>메가 돈키호테</strong>에서 쇼핑. 이어서 <strong>국제거리</strong>를 걸으며 미노사쿠 월도 소바나 갈릭쉬림프로 저녁을 마무리합니다.</p>
+        <a class="feature-link" href="blog/okinawa-onsen-stay.html">온천·숙소 글 보기 →</a>
+      </article>
+      <article class="card">
+        <span class="tag tag-coral">코스 3 · 느긋한 마무리</span>
+        <h3 class="card-title" style="margin-top:8px;">프라이빗 비치 민박 → 나하 → 귀국</h3>
+        <p class="card-desc">하와이에서 온 부부가 운영하는 <strong>프라이빗 비치 민박</strong>에서 바다를 앞에 두고 하루를 마무리하고, 나하에서 쇼핑·식사를 즐긴 뒤 13:35 귀국편으로 돌아오는 흐름이었습니다.</p>
+        <a class="feature-link" href="blog/okinawa-onsen-stay.html#guesthouse">프라이빗 비치 민박 글 보기 →</a>
+      </article>
+    </div>
+    <div class="hero-actions" style="margin-top:18px;">
+      <a class="btn btn-teal" href="blog/okinawa-food-spots.html">맛집 글 보기 (미노사쿠 · 갈릭쉬림프)</a>
+      <a class="btn btn-outline" href="blog/okinawa-golf-parkgolf.html">골프·파크골프 사진 보기</a>
+    </div>
+  </section>
+
+  <section class="section" id="wishlist" aria-labelledby="wish-title">
+    <div class="section-head">
+      <span class="eyebrow">Want to Go</span>
+      <h2 class="section-title" id="wish-title">가고 싶은 곳 체크리스트</h2>
+      <p class="section-desc">가 보고 싶은 곳을 체크해 두면 이 기기에만 저장됩니다. 체크한 목록을 들고 <a href="contact.html" style="color:var(--teal-700); font-weight:700;">관심 알림 등록</a>에 남겨 주세요.</p>
+    </div>
+    <div class="card">
+      <div class="wish-list" id="wish-list">
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="taiyo"><span>타이요 골프 (미군부대·회원 예약제)</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="yuntanza"><span>윤탄자 파크골프장 18홀</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="minosaku"><span>미노사쿠 월도 소바</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="shrimp"><span>THE GARLIC SHRIMP 갈릭쉬림프</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="onsen"><span>아로마 온천 · 메가 돈키호테</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="kokusai"><span>국제거리 산책</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="guesthouse"><span>프라이빗 비치 민박</span></label>
+        <label class="wish-item"><input type="checkbox" class="wish-check" data-wish="property"><span>오키나와 부동산 임장</span></label>
+      </div>
+      <div class="wish-count-bar">
+        <span>선택한 곳 <strong id="wish-count">0곳</strong><span id="wish-summary" style="display:block; font-weight:500; font-size:12px; opacity:.8;">아직 선택한 곳이 없습니다.</span></span>
+        <a class="btn btn-hero" id="wish-go" href="contact.html">이 목록으로 관심 알림 등록 →</a>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="wish-reset">체크 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="affiliate" aria-labelledby="aff-title">
+    <div class="section-head">
+      <span class="eyebrow">Affiliate Hub</span>
+      <h2 class="section-title" id="aff-title">여행 제휴 링크 자리</h2>
+      <p class="section-desc">항공·숙소·렌터카·eSIM 예약으로 이어질 제휴 링크를 놓을 자리입니다. 지금은 <strong>어떤 링크도 연결되지 않은 상태</strong>라 버튼이 비활성화되어 있습니다.</p>
+    </div>
+    <div class="aff-grid">
+      <div class="aff-card">
+        <span class="aff-icon" aria-hidden="true">✈</span>
+        <h3>항공권</h3>
+        <p>인천–나하 직항 최저가 비교. 2026-12-27 트립닷컴 조회 기준 4박 5일 1인 313,800원~(휴대만)부터 확인했습니다.</p>
+        <span class="aff-btn" data-placeholder="affiliate-flight" aria-disabled="true">제휴 링크 준비 중</span>
+      </div>
+      <div class="aff-card">
+        <span class="aff-icon" aria-hidden="true">🏠</span>
+        <h3>숙소 · 호텔</h3>
+        <p>통째로 쓰는 에어비앤비·민박, 호텔 모두. 예약 전 위치·주차·조식 여부를 꼭 확인하세요.</p>
+        <span class="aff-btn" data-placeholder="affiliate-hotel" aria-disabled="true">제휴 링크 준비 중</span>
+      </div>
+      <div class="aff-card">
+        <span class="aff-icon" aria-hidden="true">🚗</span>
+        <h3>렌터카</h3>
+        <p>6~8인승·알파드 등 차종별 견적. 오키나와는 좌측통행이라 국제운전면허증을 챙기세요.</p>
+        <span class="aff-btn" data-placeholder="affiliate-car" aria-disabled="true">제휴 링크 준비 중</span>
+      </div>
+      <div class="aff-card">
+        <span class="aff-icon" aria-hidden="true">📶</span>
+        <h3>eSIM · 로밍</h3>
+        <p>4일 매일 10GB 기준 eSIM 1만 원 안팎(SoftBank 상품 10,437원 확인)과 통신사 로밍을 비교했습니다. 듀얼심 지원 여부를 확인하세요.</p>
+        <span class="aff-btn" data-placeholder="affiliate-esim" aria-disabled="true">제휴 링크 준비 중</span>
+      </div>
+    </div>
+    <div class="callout callout-teal" style="margin-top:16px;">
+      <strong>안내:</strong> 제휴 링크는 준비 중이며, 연결되는 시점에 이 영역에 광고·제휴 사실을 함께 표시합니다. 여행업 등록 전에는 패키지 상품의 판매·결제·모집을 하지 않으며,
+      필요한 분들은 <a href="contact.html" style="font-weight:700;">관심 알림 등록</a>만 남길 수 있습니다.
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">沖</span>OkinawaProject</div>
+        <p>직접 다녀오고 숫자로 검증한 오키나와.<br>소형 부동산 · 골프 · 자유여행 정보와 개인 기록.</p>
+      </div>
+      <div>
+        <div class="footer-heading">도구</div>
+        <ul class="footer-links">
+          <li><a href="property.html">일본 소형 부동산 실수익률 계산기</a></li>
+          <li><a href="trip.html">오키나와 여행 견적 시뮬레이터</a></li>
+          <li><a href="blog/index.html">개인 여행기 블로그</a></li>
+          <li><a href="contact.html">관심 알림 등록 · 제휴 문의</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">안내</div>
+        <ul class="footer-links">
+          <li><a href="property.html#tax">비거주자 세금 체크리스트</a></li>
+          <li><a href="trip.html#parkgolf">파크골프 현장 메모</a></li>
+          <li><a href="blog/okinawa-property-tax-basics.html">비거주자 세금 기초 글</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      본 사이트의 계산 결과는 참고용 시뮬레이션이며 투자·세무·의료 자문이 아닙니다. 여행업 등록 전에는 패키지 여행 상품의 판매·결제·모집을 하지 않으며, 관심 알림 등록만 받습니다. · © 2026 OkinawaProject
+    </div>
+  </div>
+</footer>
+
+<script src="js/calculators.js"></script>
+<nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>홈</a>
+  <a href="property.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l3 3 3-3M12 11v5M9 13h6"/></svg>부동산</a>
+  <a href="trip.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>여행</a>
+  <a href="blog/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>후기</a>
+  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16V11a6 6 0 10-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg>신청</a>
+</nav>
+
+</body>
+</html>
