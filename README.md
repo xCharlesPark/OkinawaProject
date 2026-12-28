@@ -14,12 +14,14 @@
 |---|---|
 | `index.html` | 홈. 히어로(모바일 3버튼: 여행 견적 뽑기 · 수익률 계산 · 실전 후기), 주요 기능 카드 4개, 원칙 스트립, 사진 미리보기, 관심 알림 CTA |
 | `property.html` | 일본 소형 부동산 실수익률 계산기 + 나하 vs 우루마 비교 카드 + 비거주자 세금 체크리스트(접이식 아코디언) |
-| `trip.html` | 오키나와 여행 견적 시뮬레이터 + 4박 5일 직항 항공 참고가 + 골프·파크골프 현장 메모 + 테마 일정 3코스 + **가고 싶은 곳 체크리스트**(localStorage) + 제휴 링크 자리 |
+| `trip.html` | 오키나와 여행 견적 시뮬레이터 + 4박 5일 직항 항공 참고가 + 골프 현장 메모 + 파크골프 현장 메모(이용료 약 5,000원 · 채 대여·공 합계 ¥100) + 테마 일정 4코스(골프·파크골프 별도 코스) + **가고 싶은 곳 체크리스트**(localStorage) + 제휴 링크 자리 |
 | `contact.html` | 임장·테마 여행 관심 알림 등록 안내 + 구글 폼/이메일 연결 자리 + 사업·협업 문의 |
-| `blog/index.html` | 블로그 허브. 주제 필터(전체 · 골프·파크골프 · 로컬 맛집 · 온천·숙소 · 클리닉 기록 · 부동산·세금) |
-| `blog/okinawa-golf-parkgolf.html` | TAIYO Golf Club & Steakhouse(미군 운영·회원 예약제) 방문기와 영업시간표 + 윤탄자 파크골프장 18홀 코스 규격·매점 가격표 |
+| `blog/index.html` | 블로그 허브. 주제 필터(전체 · 골프 · 파크골프 · 로컬 맛집 · 온천·숙소 · 클리닉 기록 · 부동산·세금) |
+| `blog/okinawa-golf-taiyo.html` | 골프 — TAIYO Golf Club & Steakhouse(미군 운영·회원 예약제) 방문기와 영업시간표, 사진 7장 |
+| `blog/okinawa-parkgolf-yuntanza.html` | 파크골프 — 윤탄자 파크골프장 18홀 PAR 66(849m) 코스 규격·매점 가격표·이용료, 사진 8장 |
+| `blog/okinawa-golf-parkgolf.html` | 옛 통합 글 주소 → `blog/index.html`로 자동 이동(리다이렉트, `noindex`) |
 | `blog/okinawa-food-spots.html` | 名代蕎麦処 美濃作(미노사쿠) 월도 소바 + THE GARLIC SHRIMP OKINAWA 갈릭쉬림프·메뉴 가격 |
-| `blog/okinawa-onsen-stay.html` | 天然温泉アロマ(알칼리수 온천) + EM 타마기 목장 병우유 + 메가 돈키호테·국제거리 동선 + 프라이빗 비치 민박집 |
+| `blog/okinawa-onsen-stay.html` | 天然温泉アロマ(알칼리수 온천, 입장료 방문 당시 기준 약 ¥1,400) + EM 타마기 목장 병우유 + 메가 돈키호테·국제거리 동선 + 프라이빗 비치 민박집 |
 | `blog/okinawa-clinic-visit-log.html` | 2026-12-18 オープンクリニック 那覇院 방문 기록(개인 체험 · 개인 식별 정보 없음) |
 | `blog/okinawa-property-tax-basics.html` | 비거주자 세금 기초 정리 글 |
 | `blog/2026-12-okinawa-first-trip.html` | 옛 단일 글 주소 → `blog/index.html`로 자동 이동(리다이렉트, `noindex`) |
@@ -65,7 +67,7 @@
 1. `blog/` 안에 기존 글 하나를 복사해 파일 이름을 바꿉니다(예: `blog/okinawa-new-post.html`).
 2. `<title>`, `<meta name="description">`, `<link rel="canonical">`, `<h1 class="article-title">`, 본문, 하단 "이 코스로 이어가기"의 링크를 고칩니다.
 3. `blog/index.html`의 `#postList`에 카드(`<a class="card post-card" ... data-category="...">`)를 추가하고, 카테고리 필터에 맞는 `data-category`를 넣습니다.
-   - 현재 카테고리: `golf`, `food`, `stay`, `clinic`, `property`
+   - 현재 카테고리: `golf`, `parkgolf`, `food`, `stay`, `clinic`, `property`
 4. 사진은 `images/`에 넣고, 긴 변 기준 1200px·JPEG 품질 82 정도로 줄이고 EXIF/GPS를 제거합니다.
 5. 링크는 반드시 상대경로(`../index.html`, `../trip.html` 등)로 확인합니다.
 
